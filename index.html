@@ -3,71 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neon Arcade — five small games by Praveen Saxena</title>
-<meta name="description" content="Snake, 2048, Minesweeper, Memory and Breakout, hand-built in HTML, CSS and vanilla JavaScript. No coins, no downloads.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3ead8'/%3E%3Cpath d='M6 22h8V12h6V7h6' fill='none' stroke='%231d1a16' stroke-width='4'/%3E%3Ccircle cx='25' cy='24' r='3.5' fill='%23c93a22'/%3E%3C/svg%3E">
+<title>timepass — Praveen ke chhote games</title>
+<meta name="description" content="Aath chhote browser games. Saanp, 2048, bomb dhundho, highway wali gaadi aur kuch aur. Bas timepass ke liye banaye the.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fffdf2'/%3E%3Cpath d='M5 23h9V13h6V8h7' fill='none' stroke='%23243b6b' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='24' r='3.2' fill='%23b3402e'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="sheet">
+<div class="page">
 
-  <p class="topline"><span>Vol. 1 — browser edition</span><span class="topline-mid">printed on pixels, not paper</span><span>Gaya → wherever you are</span></p>
+  <p class="dateline"><span>Gaya</span><span class="dateline-mid">raat ko banaya tha, dheere dheere</span><span>page no. 1</span></p>
 
-  <header class="hero">
-    <div class="masthead">
-      <p class="kicker">Praveen Saxena presents</p>
-      <h1><span class="word word-neon">Neon</span> <span class="word word-arcade">Arcade</span></h1>
-      <p class="sub">Eight small games I kept rebuilding until they felt right.
-      No coins, no downloads, no sign-up — pick one and play.</p>
-      <p class="scribble" aria-hidden="true">start with Snake, everyone does
-        <svg viewBox="0 0 60 26" width="52" height="23"><path d="M3 4 C 20 20, 38 22, 54 14 M47 9 L55 13 L46 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <header class="head">
+    <div class="titleblock">
+      <p class="smallnote">yeh mera <s>serious portfolio project</s> hai — nahi, bas</p>
+      <h1>timepass<span class="dot">.</span></h1>
+      <p class="sub">aath chhote games, ek hi page pe. download kuch nahi karna,
+      account bhi nahi banana. jo pasand aaye, khel lo. bore ho jao to band kar dena,
+      bura nahi manunga.</p>
+      <p class="pencilnote">pehle saanp try karo, sab wahi se shuru karte hain
+        <svg viewBox="0 0 60 26" width="50" height="22" aria-hidden="true"><path d="M3 5 C 18 19, 36 21, 53 13 M46 8 L54 12 L45 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </p>
     </div>
 
-    <aside class="ticket" aria-label="Arcade statistics">
-      <p class="ticket-head">Admit one <span>★</span> keep this stub</p>
-      <div class="ticket-row"><strong>8</strong><span>games on the shelf</span></div>
-      <div class="ticket-row"><strong id="totalPlays">0</strong><span>plays on this browser</span></div>
-      <div class="ticket-row"><strong>0</strong><span>libraries were harmed</span></div>
-      <p class="ticket-foot">HTML · CSS · vanilla JS · Canvas</p>
-      <p class="stamp" aria-hidden="true">playable<br>today</p>
+    <aside class="note" aria-label="kuch numbers">
+      <p class="note-head">note kar lo —</p>
+      <p><b>8</b> games hain total</p>
+      <p><b id="totalPlays">0</b> baar khela gaya is browser pe</p>
+      <p><b>0</b> library use ki hai, sab haath ka code</p>
+      <p class="note-foot">html + css + plain javascript. bas.</p>
     </aside>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Choose a game">
-    <button class="tab active" data-game="snake" role="tab" aria-selected="true"><i>01</i>Snake</button>
-    <button class="tab" data-game="g2048" role="tab" aria-selected="false"><i>02</i>2048</button>
-    <button class="tab" data-game="mines" role="tab" aria-selected="false"><i>03</i>Minesweeper</button>
-    <button class="tab" data-game="memory" role="tab" aria-selected="false"><i>04</i>Memory</button>
-    <button class="tab" data-game="breakout" role="tab" aria-selected="false"><i>05</i>Breakout</button>
-    <button class="tab" data-game="racer" role="tab" aria-selected="false"><i>06</i>Sunset Highway</button>
-    <button class="tab" data-game="arena" role="tab" aria-selected="false"><i>07</i>Ink &amp; Sparks</button>
-    <button class="tab" data-game="stack" role="tab" aria-selected="false"><i>08</i>Tower of Tickets</button>
+  <nav class="tabs" role="tablist" aria-label="game chuno">
+    <button class="tab active" data-game="snake" role="tab" aria-selected="true">saanp</button>
+    <button class="tab" data-game="g2048" role="tab" aria-selected="false">2048</button>
+    <button class="tab" data-game="mines" role="tab" aria-selected="false">bomb dhundho</button>
+    <button class="tab" data-game="memory" role="tab" aria-selected="false">yaad karo</button>
+    <button class="tab" data-game="breakout" role="tab" aria-selected="false">eent todo</button>
+    <button class="tab" data-game="racer" role="tab" aria-selected="false">highway</button>
+    <button class="tab" data-game="arena" role="tab" aria-selected="false">jugnu</button>
+    <button class="tab" data-game="stack" role="tab" aria-selected="false">ticket tower</button>
   </nav>
 
   <main>
-    <!-- SNAKE -->
+    <!-- SAANP -->
     <section class="panel active" id="panel-snake">
       <div class="panel-head">
         <div>
-          <p class="no">No. 01 — the one everyone thinks is easy</p>
-          <h2>Snake</h2>
-          <p class="how">Arrow keys, WASD or a swipe. Eat the red dot, grow longer,
-          and whatever you do, don't bite your own tail.</p>
+          <p class="no">1. sabse purana wala</p>
+          <h2>saanp <span class="eng">(snake)</span></h2>
+          <p class="how">arrow keys ya WASD, phone pe swipe. laal wala khao, lambe hote jao.
+          bas apni hi poonchh mat kaat lena, wahi sabse zyada hota hai.</p>
         </div>
         <div class="scorebar">
-          <span>Score <b id="snakeScore">0</b></span>
-          <span>Best <b id="snakeBest">0</b></span>
+          <span>score <b id="snakeScore">0</b></span>
+          <span>best <b id="snakeBest">0</b></span>
         </div>
       </div>
-      <div class="board-wrap"><canvas id="snakeCanvas" width="440" height="440" aria-label="Snake game board"></canvas></div>
+      <div class="board-wrap"><canvas id="snakeCanvas" width="440" height="440" aria-label="saanp wala board"></canvas></div>
       <div class="controls">
-        <button class="btn primary" id="snakeStart">Start the snake</button>
-        <button class="btn" id="snakePause">Pause</button>
-        <span class="status" id="snakeStatus">Press Start, or tap the spacebar.</span>
+        <button class="btn primary" id="snakeStart">start karo</button>
+        <button class="btn" id="snakePause">ruko</button>
+        <span class="status" id="snakeStatus">start dabao, ya spacebar.</span>
       </div>
-      <div class="dpad" aria-label="Snake touch controls">
-        <button data-dir="up" aria-label="Up">▲</button><button data-dir="left" aria-label="Left">◀</button><button data-dir="down" aria-label="Down">▼</button><button data-dir="right" aria-label="Right">▶</button>
+      <div class="dpad" aria-label="saanp ke button">
+        <button data-dir="up" aria-label="upar">▲</button><button data-dir="left" aria-label="baayein">◀</button><button data-dir="down" aria-label="neeche">▼</button><button data-dir="right" aria-label="daayein">▶</button>
       </div>
     </section>
 
@@ -75,159 +75,159 @@
     <section class="panel" id="panel-g2048">
       <div class="panel-head">
         <div>
-          <p class="no">No. 02 — arithmetic, but make it addictive</p>
+          <p class="no">2. hisaab wala</p>
           <h2>2048</h2>
-          <p class="how">Slide everything with arrows, WASD or a swipe.
-          Equal numbers merge. Corner strategy is a personality trait.</p>
+          <p class="how">sab tiles ek saath khiskte hain. barabar number takraye to jud jate hain.
+          mera tareeka: bada number ek corner me rakho, hilao mat. kaam karta hai, mostly.</p>
         </div>
         <div class="scorebar">
-          <span>Score <b id="g2048Score">0</b></span>
-          <span>Best <b id="g2048Best">0</b></span>
+          <span>score <b id="g2048Score">0</b></span>
+          <span>best <b id="g2048Best">0</b></span>
         </div>
       </div>
       <div id="g2048Board" class="board2048" aria-label="2048 board"></div>
       <div class="controls">
-        <button class="btn primary" id="g2048New">Deal a fresh board</button>
-        <span class="status" id="g2048Status">Slide the tiles. Trust the corner.</span>
+        <button class="btn primary" id="g2048New">naya board</button>
+        <span class="status" id="g2048Status">corner wala tareeka try karo.</span>
       </div>
     </section>
 
-    <!-- MINESWEEPER -->
+    <!-- BOMB -->
     <section class="panel" id="panel-mines">
       <div class="panel-head">
         <div>
-          <p class="no">No. 03 — ten bad decisions, buried</p>
-          <h2>Minesweeper</h2>
-          <p class="how">Click to dig, right-click (or flag mode) to mark a mine.
-          Your first click is always safe — after that, you're on your own.</p>
+          <p class="no">3. das bomb chhupe hain</p>
+          <h2>bomb dhundho <span class="eng">(minesweeper)</span></h2>
+          <p class="how">click karke khodo, right-click se jhanda lagao jahan bomb lagta ho.
+          pehla click hamesha safe rakha hai maine. uske baad tumhari kismat.</p>
         </div>
         <div class="scorebar">
-          <span>Mines left <b id="minesLeft">10</b></span>
-          <span>Clock <b id="minesTime">0</b>s</span>
+          <span>bomb bache <b id="minesLeft">10</b></span>
+          <span>time <b id="minesTime">0</b>s</span>
         </div>
       </div>
-      <div id="minesBoard" class="mines-board" aria-label="Minesweeper board"></div>
+      <div id="minesBoard" class="mines-board" aria-label="bomb wala board"></div>
       <div class="controls">
-        <button class="btn primary" id="minesNew">Bury them again</button>
-        <button class="btn" id="minesFlag" aria-pressed="false">Flag mode: off</button>
-        <span class="status" id="minesStatus">Ten mines. Zero mercy.</span>
+        <button class="btn primary" id="minesNew">phir se chhupao</button>
+        <button class="btn" id="minesFlag" aria-pressed="false">jhanda mode: off</button>
+        <span class="status" id="minesStatus">das bomb hain. soch ke khodna.</span>
       </div>
     </section>
 
-    <!-- MEMORY -->
+    <!-- YAAD -->
     <section class="panel" id="panel-memory">
       <div class="panel-head">
         <div>
-          <p class="no">No. 04 — sixteen cards, eight pairs, one goldfish brain</p>
-          <h2>Memory</h2>
-          <p class="how">Flip two cards at a time and match all eight pairs.
-          Fewer moves, more bragging rights.</p>
+          <p class="no">4. meri yaad-dasht test karne ke liye banaya tha</p>
+          <h2>yaad karo <span class="eng">(memory)</span></h2>
+          <p class="how">do card ultao, jodi milao. aath jodiyan hain.
+          main khud 20 move se kam me kabhi nahi kar paya.</p>
         </div>
         <div class="scorebar">
-          <span>Moves <b id="memMoves">0</b></span>
-          <span>Pairs <b id="memPairs">0</b>/8</span>
-          <span>Clock <b id="memTime">0</b>s</span>
+          <span>move <b id="memMoves">0</b></span>
+          <span>jodi <b id="memPairs">0</b>/8</span>
+          <span>time <b id="memTime">0</b>s</span>
         </div>
       </div>
-      <div id="memBoard" class="mem-board" aria-label="Memory match board"></div>
+      <div id="memBoard" class="mem-board" aria-label="yaad wala board"></div>
       <div class="controls">
-        <button class="btn primary" id="memNew">Shuffle the deck</button>
-        <span class="status" id="memStatus">Pick a card. Any card.</span>
+        <button class="btn primary" id="memNew">card phento</button>
+        <span class="status" id="memStatus">koi ek card ultao.</span>
       </div>
     </section>
 
-    <!-- BREAKOUT -->
+    <!-- EENT -->
     <section class="panel" id="panel-breakout">
       <div class="panel-head">
         <div>
-          <p class="no">No. 05 — demolition, one brick at a time</p>
-          <h2>Breakout</h2>
-          <p class="how">Mouse, touch or the ← → keys move the paddle.
-          Clear the whole wall and try not to drop the ball.</p>
+          <p class="no">5. deewar todni hai</p>
+          <h2>eent todo <span class="eng">(breakout)</span></h2>
+          <p class="how">mouse ya ← → se neeche wala phatta ghumao, gend upar bhej ke eentein todo.
+          gend neeche giri to ek life gayi. teen life hain, sambhal ke.</p>
         </div>
         <div class="scorebar">
-          <span>Score <b id="brScore">0</b></span>
-          <span>Lives <b id="brLives">3</b></span>
-          <span>Level <b id="brLevel">1</b></span>
+          <span>score <b id="brScore">0</b></span>
+          <span>life <b id="brLives">3</b></span>
+          <span>level <b id="brLevel">1</b></span>
         </div>
       </div>
-      <div class="board-wrap"><canvas id="brCanvas" width="520" height="420" aria-label="Breakout game board"></canvas></div>
+      <div class="board-wrap"><canvas id="brCanvas" width="520" height="420" aria-label="eent todne wala board"></canvas></div>
       <div class="controls">
-        <button class="btn primary" id="brStart">Launch the ball</button>
-        <span class="status" id="brStatus">Line up the paddle, then launch.</span>
+        <button class="btn primary" id="brStart">gend chhodo</button>
+        <span class="status" id="brStatus">phatta set karo, phir chhodo.</span>
       </div>
     </section>
 
-    <!-- RACER -->
+    <!-- HIGHWAY -->
     <section class="panel" id="panel-racer">
       <div class="panel-head">
         <div>
-          <p class="no">No. 06 — golden hour, no brakes worth mentioning</p>
-          <h2>Sunset Highway</h2>
-          <p class="how">Steer with ← → or A/D, or drag. Thread past the traffic —
-          near misses pay bonus. One kiss of a bumper ends the drive.</p>
+          <p class="no">6. shaam wali drive</p>
+          <h2>highway <span class="eng">(gaadi wala)</span></h2>
+          <p class="how">← → ya A/D se gaadi ghumao. dusri gaadiyon ke paas se niklo to extra number milte hain,
+          par takra gaye to khel khatam. asli zindagi me aisa mat karna.</p>
         </div>
         <div class="scorebar">
-          <span>Distance <b id="raceDist">0</b>m</span>
-          <span>Best <b id="raceBest">0</b>m</span>
+          <span>doori <b id="raceDist">0</b>m</span>
+          <span>best <b id="raceBest">0</b>m</span>
         </div>
       </div>
-      <div class="board-wrap"><canvas id="raceCanvas" width="560" height="430" aria-label="Sunset Highway racing game"></canvas></div>
+      <div class="board-wrap"><canvas id="raceCanvas" width="560" height="430" aria-label="highway gaadi wala game"></canvas></div>
       <div class="controls">
-        <button class="btn primary" id="raceStart">Start the engine</button>
-        <span class="status" id="raceStatus">Sun's setting. Road's empty. For now.</span>
+        <button class="btn primary" id="raceStart">gaadi start</button>
+        <span class="status" id="raceStatus">sadak khaali hai. abhi ke liye.</span>
       </div>
     </section>
 
-    <!-- ARENA -->
+    <!-- JUGNU -->
     <section class="panel" id="panel-arena">
       <div class="panel-head">
         <div>
-          <p class="no">No. 07 — a jar of sparks, shaken</p>
-          <h2>Ink &amp; Sparks</h2>
-          <p class="how">Move with mouse, touch or WASD. Gather the gold stars,
-          dodge the red shards — they learn where you live. Space dashes.</p>
+          <p class="no">7. andhere me jugnu</p>
+          <h2>jugnu pakdo</h2>
+          <p class="how">mouse, touch ya WASD se ghumo. peele jugnu pakdo, laal wale tukdon se bacho —
+          wo tumhare peeche padte hain. space dabane se tez bhaag sakte ho.</p>
         </div>
         <div class="scorebar">
-          <span>Score <b id="arenaScore">0</b></span>
-          <span>Lives <b id="arenaLives">3</b></span>
-          <span>Best <b id="arenaBest">0</b></span>
+          <span>score <b id="arenaScore">0</b></span>
+          <span>life <b id="arenaLives">3</b></span>
+          <span>best <b id="arenaBest">0</b></span>
         </div>
       </div>
-      <div class="board-wrap"><canvas id="arenaCanvas" width="560" height="430" aria-label="Ink and Sparks particle arena game"></canvas></div>
+      <div class="board-wrap"><canvas id="arenaCanvas" width="560" height="430" aria-label="jugnu pakadne wala game"></canvas></div>
       <div class="controls">
-        <button class="btn primary" id="arenaStart">Shake the jar</button>
-        <span class="status" id="arenaStatus">Stars good. Shards bad. Simple.</span>
+        <button class="btn primary" id="arenaStart">pakadna shuru</button>
+        <span class="status" id="arenaStatus">peela achha, laal bura. bas itna yaad rakho.</span>
       </div>
     </section>
 
-    <!-- STACK -->
+    <!-- TOWER -->
     <section class="panel" id="panel-stack">
       <div class="panel-head">
         <div>
-          <p class="no">No. 08 — architecture by reflex</p>
-          <h2>Tower of Tickets</h2>
-          <p class="how">Click, tap or hit space to drop each sliding ticket.
-          Whatever hangs over the edge falls off. Dead-centre drops snap perfect.</p>
+          <p class="no">8. ticket jama karne wala</p>
+          <h2>ticket tower</h2>
+          <p class="how">ticket idhar-udhar ja raha hoga, sahi time pe click ya space dabake gira do.
+          jo hissa bahar nikla, wo kat ke gir jayega. bilkul beech me giraya to pura bacha rahega.</p>
         </div>
         <div class="scorebar">
-          <span>Height <b id="stackHeight">0</b></span>
-          <span>Best <b id="stackBest">0</b></span>
+          <span>oonchai <b id="stackHeight">0</b></span>
+          <span>best <b id="stackBest">0</b></span>
         </div>
       </div>
-      <div class="board-wrap"><canvas id="stackCanvas" width="440" height="520" aria-label="Tower of Tickets stacking game"></canvas></div>
+      <div class="board-wrap"><canvas id="stackCanvas" width="440" height="520" aria-label="ticket tower wala game"></canvas></div>
       <div class="controls">
-        <button class="btn primary" id="stackStart">Lay the first ticket</button>
-        <span class="status" id="stackStatus">Steady hands build tall towers.</span>
+        <button class="btn primary" id="stackStart">pehla ticket girao</button>
+        <span class="status" id="stackStatus">haath steady rakho.</span>
       </div>
     </section>
   </main>
 
   <footer>
-    <p class="colophon">Set in Georgia &amp; Courier, printed in three inks.
-    Game logic lives in one DOM-free file and is unit-tested in Node (11/11) —
-    flood-fill, tile merging, collision and all.</p>
-    <p class="signoff">— Praveen Saxena, who lost to his own Snake more times than he'll admit.</p>
+    <p class="colophon">yeh page ek notebook jaisa dikhne ki koshish hai, kyunki games bhi wahi se shuru hue the —
+    pehle copy pe saanp banaya tha. code ek hi file me hai, test bhi likhe hain (11/11 pass),
+    taaki baad me kuch tode to pata chal jaye.</p>
+    <p class="signoff">— Praveen. saanp se khud hi haar jata hai aksar.</p>
   </footer>
 </div>
 

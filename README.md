@@ -1,9 +1,11 @@
-# Neon Arcade — Browser Games
+# timepass — Praveen ke chhote games
 
-Eight browser games in one dependency-free arcade with **HTML, CSS and
-vanilla JavaScript** — styled like a screen-printed pocket arcade: cream
-paper, three inks, misregistered type, ticket stubs and rubber stamps,
-set in Georgia & Courier. No build step, no libraries —
+Eight small browser games on one page, **HTML, CSS and vanilla
+JavaScript**, no libraries. The page is styled like a school notebook —
+ruled lines, red margin, ballpoint-pen blue, a sticky note and hand-drawn
+wobbly buttons — because that's where these games started, doodled in a
+copy. Game names are in Hinglish (saanp, bomb dhundho, jugnu pakdo…)
+the way I'd actually say them. No build step —
 open `index.html` or serve the folder statically.
 
 ## Games
@@ -15,9 +17,9 @@ open `index.html` or serve the folder statically.
 | **Minesweeper** | 9×9 / 10 mines, first-click-safe board generation, flood-fill reveal, flags + flag mode, timer |
 | **Memory** | Shuffled 8-pair deck, move/pair counters, timer, flip animations |
 | **Breakout** | `requestAnimationFrame` game loop, paddle angle control, brick collision, lives and levels |
-| **Sunset Highway** | Pseudo-3D racer: striped printed sun, scrolling lane dashes, traffic AI, near-miss bonuses |
-| **Ink & Sparks** | Particle arena: hunting red shards, gold-star pickups, dash, trails and bursts |
-| **Tower of Tickets** | Timing stacker: overhang trims and falls, perfect-snap detection, rising camera |
+| **Highway** | Pseudo-3D racer at dusk: watercolour sky bands, scrolling lane dashes, traffic, near-miss bonuses |
+| **Jugnu Pakdo** | Firefly arena at night: catch the yellow fireflies, dodge red shards that chase you, dash, particle bursts |
+| **Ticket Tower** | Timing stacker: overhang trims and falls, perfect-snap detection, rising camera |
 
 ## Engineering notes
 

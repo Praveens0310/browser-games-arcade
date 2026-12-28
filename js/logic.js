@@ -2,7 +2,7 @@
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.ArcadeLogic = api;
+  else root.TimepassLogic = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 

@@ -1,9 +1,9 @@
 'use strict';
-const L = window.ArcadeLogic;
+const L = window.TimepassLogic;
 const $ = id => document.getElementById(id);
 const store = {
-  get(k, d) { try { const v = localStorage.getItem('neon-arcade:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('neon-arcade:' + k, JSON.stringify(v)); } catch {} }
+  get(k, d) { try { const v = localStorage.getItem('timepass:' + k) ?? localStorage.getItem('browser-games:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('timepass:' + k, JSON.stringify(v)); } catch {} }
 };
 let plays = store.get('plays', 0);
 function countPlay() { plays++; store.set('plays', plays); $('totalPlays').textContent = plays; }
@@ -49,27 +49,27 @@ const snake = (() => {
     $('snakeScore').textContent = 0; draw();
   }
   function draw() {
-    ctx.fillStyle = '#fbf6ea'; ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.strokeStyle = 'rgba(29,26,22,.10)';
+    ctx.fillStyle = '#fffdf2'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.strokeStyle = 'rgba(38,50,77,.10)';
     for (let i = 1; i < COLS; i++) {
       ctx.beginPath(); ctx.moveTo(i * CELL, 0); ctx.lineTo(i * CELL, cv.height); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, i * CELL); ctx.lineTo(cv.width, i * CELL); ctx.stroke();
     }
     // food
-    ctx.fillStyle = '#c93a22';
+    ctx.fillStyle = '#b3402e';
     ctx.beginPath();
     ctx.arc(state.food.x * CELL + CELL / 2, state.food.y * CELL + CELL / 2, CELL * 0.34, 0, Math.PI * 2);
     ctx.fill();
     state.snake.forEach((s, i) => {
       const t = i / Math.max(1, state.snake.length - 1);
-      ctx.fillStyle = i === 0 ? '#1d1a16' : (i % 2 ? '#14655a' : '#1d7a6b');
+      ctx.fillStyle = i === 0 ? '#26324d' : (i % 2 ? '#3f7d5a' : '#4c8a66');
       const pad = i === 0 ? 1.5 : 2.5;
       ctx.beginPath();
       ctx.roundRect(s.x * CELL + pad, s.y * CELL + pad, CELL - pad * 2, CELL - pad * 2, 6);
       ctx.fill();
       if (i === 0) { // eyes, looking where it's going
         const [dx, dy] = L.DIRS[state.dir];
-        ctx.fillStyle = '#fbf6ea';
+        ctx.fillStyle = '#fffdf2';
         [[-dy, dx], [dy, -dx]].forEach(([ox, oy]) => {
           ctx.beginPath();
           ctx.arc(s.x * CELL + CELL / 2 + dx * 4 + ox * 4, s.y * CELL + CELL / 2 + dy * 4 + oy * 4, 2.4, 0, Math.PI * 2);
@@ -89,14 +89,14 @@ const snake = (() => {
       pause();
       const best = Math.max(score, store.get('snakeBest', 0));
       store.set('snakeBest', best); $('snakeBest').textContent = best;
-      $('snakeStatus').textContent = `Bit your own tail at ${score}. Again?`;
-      $('snakeStart').textContent = 'Play again';
+      $('snakeStatus').textContent = `apni hi poonchh kaat li, score ${score}. phir se?`;
+      $('snakeStart').textContent = 'phir se khelo';
       return;
     }
     if (result === 'eat') {
       score += 10; $('snakeScore').textContent = score;
       state.food = L.randomFood(COLS, ROWS, state.snake);
-      if (!state.food) { pause(); $('snakeStatus').textContent = 'You filled the whole board. Frame it.'; return; }
+      if (!state.food) { pause(); $('snakeStatus').textContent = 'poora board bhar diya. ye to kamaal hai.'; return; }
       if (speed > 70) { speed -= 4; restartTimer(); }
     }
     draw();
@@ -104,17 +104,17 @@ const snake = (() => {
   function restartTimer() { clearInterval(timer); timer = setInterval(tick, speed); }
   function start() {
     if (timer) return;
-    if ($('snakeStart').textContent.includes('again')) reset();
+    if ($('snakeStart').textContent.includes('phir se')) reset();
     countPlay(); restartTimer();
-    $('snakeStart').textContent = 'Running…';
-    $('snakeStatus').textContent = 'Go on then. Mind the walls.';
+    $('snakeStart').textContent = 'chal raha hai…';
+    $('snakeStatus').textContent = 'chalo. deewar se bach ke.';
   }
   function pause() {
     if (!timer) return;
     clearInterval(timer); timer = null;
     if (!$('snakeStatus').textContent.includes('Game over'))
-      $('snakeStatus').textContent = 'Paused. The snake waits.';
-    if ($('snakeStart').textContent.includes('Running')) $('snakeStart').textContent = 'Resume';
+      $('snakeStatus').textContent = 'ruka hua hai. saanp intezaar kar raha hai.';
+    if ($('snakeStart').textContent.includes('chal raha')) $('snakeStart').textContent = 'wapas chalao';
   }
   $('snakeStart').addEventListener('click', start);
   $('snakePause').addEventListener('click', pause);
@@ -151,7 +151,7 @@ const g2048 = (() => {
   function newGame() {
     grid = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
     score = 0; over = false; spawn(); spawn(); render();
-    $('g2048Status').textContent = 'Slide the tiles. Trust the corner.';
+    $('g2048Status').textContent = 'corner wala tareeka yaad hai na?';
     countPlay();
   }
   function move(dir) {
@@ -161,8 +161,8 @@ const g2048 = (() => {
     grid = res.grid; score += res.gained; spawn(); render();
     const best = Math.max(score, store.get('g2048Best', 0));
     store.set('g2048Best', best); $('g2048Best').textContent = best;
-    if (grid.flat().includes(2048)) $('g2048Status').textContent = '2048. Actually did it. Keep going?';
-    else if (!L.hasMoves2048(grid)) { over = true; $('g2048Status').textContent = `Board locked at ${score}. The corner betrayed you.`; }
+    if (grid.flat().includes(2048)) $('g2048Status').textContent = '2048 ban gaya. sach me. aage khelo ge?';
+    else if (!L.hasMoves2048(grid)) { over = true; $('g2048Status').textContent = `board atak gaya, score ${score}. corner ne dhokha diya.`; }
   }
   $('g2048New').addEventListener('click', newGame);
   swipe(boardEl, move);
@@ -197,7 +197,7 @@ const g2048 = (() => {
     cells = null; started = false; over = false; opened = 0; seconds = 0;
     clearInterval(timer); timer = null;
     $('minesTime').textContent = 0;
-    $('minesStatus').textContent = 'Ten mines. Zero mercy.';
+    $('minesStatus').textContent = 'das bomb hain. soch ke khodna.';
     render();
   }
   function toggleFlag(r, c) {
@@ -220,12 +220,12 @@ const g2048 = (() => {
     if (res === -1) {
       over = true; clearInterval(timer);
       cells.forEach(x => { if (x.mine) x.open = true; });
-      $('minesStatus').textContent = 'Boom. That one was not a metaphor.';
+      $('minesStatus').textContent = 'dhamaka. wahi wala tha.';
     } else {
       opened += res;
       if (opened === ROWS * COLS - MINES) {
         over = true; clearInterval(timer);
-        $('minesStatus').textContent = `Field cleared in ${seconds}s. Steady hands.`;
+        $('minesStatus').textContent = `${seconds} second me saaf kar diya. haath steady hai tumhara.`;
       }
     }
     render();
@@ -233,7 +233,7 @@ const g2048 = (() => {
   $('minesNew').addEventListener('click', newGame);
   $('minesFlag').addEventListener('click', () => {
     flagMode = !flagMode;
-    $('minesFlag').textContent = `Flag mode: ${flagMode ? 'on' : 'off'}`;
+    $('minesFlag').textContent = `jhanda mode: ${flagMode ? 'on' : 'off'}`;
     $('minesFlag').setAttribute('aria-pressed', String(flagMode));
   });
   newGame();
@@ -249,7 +249,7 @@ const g2048 = (() => {
     flipped = []; matched = 0; moves = 0; lock = false; seconds = 0;
     clearInterval(timer); timer = null;
     $('memMoves').textContent = 0; $('memPairs').textContent = 0; $('memTime').textContent = 0;
-    $('memStatus').textContent = 'Pick a card. Any card.';
+    $('memStatus').textContent = 'koi ek card ultao.';
     boardEl.innerHTML = '';
     deck.forEach((card, i) => {
       const b = document.createElement('button');
@@ -271,7 +271,7 @@ const g2048 = (() => {
       a.el.classList.add('matched'); b.el.classList.add('matched');
       matched++; $('memPairs').textContent = matched;
       $('memStatus').textContent = matched === SYMBOLS.length
-        ? `All pairs in ${moves} moves, ${seconds}s. Show-off.` : 'A match. Remember where the rest live.';
+        ? `saari jodiyan, ${moves} move, ${seconds} second. meri yaad se to tez ho.` : 'ek jodi mil gayi. baaki kahan the, yaad rakho.';
       if (matched === SYMBOLS.length) clearInterval(timer);
     } else {
       lock = true;
@@ -287,7 +287,7 @@ const breakout = (() => {
   const cv = $('brCanvas'), ctx = cv.getContext('2d');
   const W = cv.width, H = cv.height;
   const COLS = 8, ROWS = 5, BW = (W - 40) / COLS, BH = 20;
-  const COLORS = ['#c93a22', '#d97b2b', '#e0a51c', '#14655a', '#274156'];
+  const COLORS = ['#b3402e', '#c97b4a', '#d9a441', '#3f7d5a', '#4a5d7e'];
   let paddle, ball, bricks, score, lives, level, raf = null, keys = {};
   function buildBricks() {
     bricks = [];
@@ -304,16 +304,16 @@ const breakout = (() => {
   }
   function sync() { $('brScore').textContent = score; $('brLives').textContent = lives; $('brLevel').textContent = level; }
   function draw() {
-    ctx.fillStyle = '#fbf6ea'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fffdf2'; ctx.fillRect(0, 0, W, H);
     bricks.forEach(b => {
       if (!b.alive) return;
       ctx.fillStyle = b.color;
       ctx.beginPath(); ctx.roundRect(b.x + 3, b.y, BW - 6, BH, 3); ctx.fill();
-      ctx.strokeStyle = '#1d1a16'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.strokeStyle = '#26324d'; ctx.lineWidth = 1.6; ctx.stroke();
     });
-    ctx.fillStyle = '#1d1a16';
+    ctx.fillStyle = '#26324d';
     ctx.beginPath(); ctx.roundRect(paddle.x, paddle.y, paddle.w, paddle.h, 7); ctx.fill();
-    ctx.fillStyle = '#c93a22';
+    ctx.fillStyle = '#b3402e';
     ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
   }
   function step() {
@@ -341,18 +341,18 @@ const breakout = (() => {
     }
     if (bricks.every(b => !b.alive)) {
       level++; buildBricks(); resetBall(); sync();
-      $('brStatus').textContent = `Wall down. Level ${level}, faster now.`;
+      $('brStatus').textContent = `deewar gir gayi. level ${level}, ab tez hoga.`;
       ball.vx *= 1.15; ball.vy *= 1.15;
     }
     if (ball.y > H + ball.r) {
       lives--; sync();
       if (lives <= 0) {
         pause();
-        $('brStatus').textContent = `Out of lives at ${score}. The wall wins this round.`;
-        $('brStart').textContent = 'Play again';
+        $('brStatus').textContent = `life khatam, score ${score}. deewar jeet gayi is baar.`;
+        $('brStart').textContent = 'phir se khelo';
         reset(true); return;
       }
-      $('brStatus').textContent = `${lives} ${lives === 1 ? 'life' : 'lives'} left.`;
+      $('brStatus').textContent = `${lives} life bachi.`;
       resetBall();
     }
     draw();
@@ -360,16 +360,16 @@ const breakout = (() => {
   }
   function start() {
     if (raf) return;
-    if ($('brStart').textContent.includes('again')) reset(true);
+    if ($('brStart').textContent.includes('phir se')) reset(true);
     countPlay();
-    $('brStart').textContent = 'Playing…';
-    $('brStatus').textContent = 'Demolition in progress.';
+    $('brStart').textContent = 'chal raha hai…';
+    $('brStatus').textContent = 'todo, todo.';
     raf = requestAnimationFrame(step);
   }
   function pause() {
     if (!raf) return;
     cancelAnimationFrame(raf); raf = null;
-    if ($('brStart').textContent.includes('Playing')) $('brStart').textContent = 'Resume';
+    if ($('brStart').textContent.includes('chal raha')) $('brStart').textContent = 'wapas chalao';
   }
   $('brStart').addEventListener('click', start);
   function movePaddle(clientX) {
@@ -405,50 +405,50 @@ const racer = (() => {
   }
   function drawCar(x, y, w, body, dark) {
     const h = w * 0.52;
-    ctx.fillStyle = 'rgba(29,26,22,.28)';
+    ctx.fillStyle = 'rgba(38,50,77,.28)';
     ctx.beginPath(); ctx.ellipse(x, y + h * 0.52, w * 0.52, h * 0.16, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#1d1a16'; // wheels
+    ctx.fillStyle = '#26324d'; // wheels
     [[-0.46, 0.18], [0.34, 0.18], [-0.46, -0.42], [0.34, -0.42]].forEach(([fx, fy]) =>
       ctx.fillRect(x + fx * w, y + fy * h, w * 0.13, h * 0.34));
     ctx.fillStyle = body; // body
     ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, w * 0.14); ctx.fill();
-    ctx.strokeStyle = '#1d1a16'; ctx.lineWidth = Math.max(1.4, w * 0.02); ctx.stroke();
+    ctx.strokeStyle = '#26324d'; ctx.lineWidth = Math.max(1.4, w * 0.02); ctx.stroke();
     ctx.fillStyle = dark; // cabin
     ctx.beginPath(); ctx.roundRect(x - w * 0.34, y - h * 0.52, w * 0.68, h * 0.62, w * 0.1); ctx.fill();
-    ctx.fillStyle = '#f3ead8'; // rear window stripe
+    ctx.fillStyle = '#fdf6df'; // rear window stripe
     ctx.fillRect(x - w * 0.3, y - h * 0.12, w * 0.6, h * 0.1);
-    ctx.fillStyle = '#e0a51c'; // tail lights
+    ctx.fillStyle = '#d9a441'; // tail lights
     ctx.fillRect(x - w * 0.44, y + h * 0.3, w * 0.16, h * 0.13);
     ctx.fillRect(x + w * 0.28, y + h * 0.3, w * 0.16, h * 0.13);
   }
   function draw() {
     // sky: printed sunset bands
-    const bands = ['#274156', '#7a2a4d', '#c93a22', '#d97b2b', '#e0a51c'];
+    const bands = ['#7d8fb3', '#c98a7d', '#e0a37e', '#eec27f', '#f7dd9a']; // shaam ka aasmaan, paani wale rang
     bands.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(0, i * HORIZON / bands.length, W, HORIZON / bands.length + 1); });
     // striped sun
     ctx.save();
     ctx.beginPath(); ctx.arc(W / 2, HORIZON - 6, 62, 0, Math.PI * 2); ctx.clip();
-    ctx.fillStyle = '#f3ead8'; ctx.fillRect(W / 2 - 62, HORIZON - 68, 124, 124);
-    ctx.fillStyle = '#c93a22';
+    ctx.fillStyle = '#fdf6df'; ctx.fillRect(W / 2 - 62, HORIZON - 68, 124, 124);
+    ctx.fillStyle = '#b3402e';
     for (let i = 0; i < 5; i++) ctx.fillRect(W / 2 - 62, HORIZON - 34 + i * 13, 124, 3 + i * 1.6);
     ctx.restore();
     // hills, two ink layers
-    [[ '#14655a', 26, 0 ], [ '#1d1a16', 12, 90 ]].forEach(([c, amp, ph]) => {
+    [[ '#3f7d5a', 26, 0 ], [ '#26324d', 12, 90 ]].forEach(([c, amp, ph]) => {
       ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, HORIZON);
       for (let x = 0; x <= W; x += 28)
         ctx.lineTo(x, HORIZON - Math.abs(Math.sin((x + ph) * 0.012)) * amp - 4);
       ctx.lineTo(W, HORIZON); ctx.fill();
     });
     // ground
-    ctx.fillStyle = '#e8d5ae'; ctx.fillRect(0, HORIZON, W, H - HORIZON);
-    ctx.fillStyle = 'rgba(20,101,90,.16)';
+    ctx.fillStyle = '#e9dcbc'; ctx.fillRect(0, HORIZON, W, H - HORIZON);
+    ctx.fillStyle = 'rgba(63,125,90,.16)';
     for (let i = 0; i < 7; i++) {
       const y = HORIZON + Math.pow(((i + offset) % 7) / 7, 2) * (H - HORIZON);
       ctx.fillRect(0, y, W, 3 + (y - HORIZON) * 0.05);
     }
     // road
     const cx = W / 2 - pos * 60;
-    ctx.fillStyle = '#2b2620';
+    ctx.fillStyle = '#333a4d';
     ctx.beginPath();
     ctx.moveTo(cx - roadHalfAt(H), H); ctx.lineTo(cx - roadHalfAt(HORIZON), HORIZON);
     ctx.lineTo(cx + roadHalfAt(HORIZON), HORIZON); ctx.lineTo(cx + roadHalfAt(H), H);
@@ -457,14 +457,14 @@ const racer = (() => {
     for (let i = 0; i < 14; i++) {
       const t0 = ((i + offset) % 14) / 14, t1 = t0 + 0.035;
       const y0 = HORIZON + t0 * t0 * (H - HORIZON), y1 = HORIZON + t1 * t1 * (H - HORIZON);
-      ctx.fillStyle = i % 2 ? '#f3ead8' : '#c93a22';
+      ctx.fillStyle = i % 2 ? '#fdf6df' : '#b3402e';
       [-1, 1].forEach(side => {
         ctx.beginPath();
         ctx.moveTo(cx + side * roadHalfAt(y0), y0); ctx.lineTo(cx + side * (roadHalfAt(y0) + 5 + t0 * 14), y0);
         ctx.lineTo(cx + side * (roadHalfAt(y1) + 5 + t1 * 14), y1); ctx.lineTo(cx + side * roadHalfAt(y1), y1);
         ctx.fill();
       });
-      ctx.fillStyle = '#f3ead8';
+      ctx.fillStyle = '#fdf6df';
       [-0.34, 0.34].forEach(lane => {
         const w0 = 2 + t0 * 7;
         ctx.fillRect(cx + lane * roadHalfAt(y0) * 2 * 0.5 - w0 / 2, y0, w0, Math.max(2, y1 - y0));
@@ -475,13 +475,13 @@ const racer = (() => {
       const t = 1 - car.z; // 0 far, 1 at player
       const y = HORIZON + t * t * (H - HORIZON - 46);
       const x = cx + car.lane * roadHalfAt(y) * 0.66;
-      drawCar(x, y, 16 + t * t * 104, car.color, '#274156');
+      drawCar(x, y, 16 + t * t * 104, car.color, '#4a5d7e');
     });
     // player
-    drawCar(W / 2 + pos * (roadHalfAt(H - 52) * 0.66), H - 52, 118, '#c93a22', '#1d1a16');
+    drawCar(W / 2 + pos * (roadHalfAt(H - 52) * 0.66), H - 52, 118, '#b3402e', '#26324d');
     // speed lines when flying
     if (speed > 0.75) {
-      ctx.strokeStyle = 'rgba(29,26,22,.35)'; ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(38,50,77,.35)'; ctx.lineWidth = 2;
       for (let i = 0; i < 8; i++) {
         const x = (i * 83 + dist * 7) % W, y = 190 + (i * 47) % 200;
         ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 26); ctx.stroke();
@@ -507,7 +507,7 @@ const racer = (() => {
         !traffic.some(c => c.lane === l && c.z > 0.82));
       if (lanes.length) traffic.push({
         lane: lanes[Math.floor(Math.random() * lanes.length)], z: 1,
-        color: ['#14655a', '#e0a51c', '#274156', '#7a2a4d'][Math.floor(Math.random() * 4)],
+        color: ['#3f7d5a', '#d9a441', '#4a5d7e', '#8a5a6b'][Math.floor(Math.random() * 4)],
         passed: false
       });
     }
@@ -517,7 +517,7 @@ const racer = (() => {
       if (!car.passed && car.z < 0.06) {
         car.passed = true;
         if (Math.abs(car.lane - pos) < 1.05 && Math.abs(car.lane - pos) >= 0.52) {
-          dist += 25; $('raceStatus').textContent = 'Near miss! +25m for the nerve.';
+          dist += 25; $('raceStatus').textContent = 'baal baal bache! +25m extra.';
         }
       }
       if (car.z < 0.1 && car.z > -0.05 && Math.abs(car.lane - pos) < 0.52) crashed = true;
@@ -528,24 +528,24 @@ const racer = (() => {
       over = true; pause();
       const best = Math.max(Math.floor(dist), store.get('raceBest', 0));
       store.set('raceBest', best); $('raceBest').textContent = best;
-      $('raceStatus').textContent = `Bumper kissed at ${Math.floor(dist)}m. The sunset forgives you.`;
-      $('raceStart').textContent = 'Drive again';
+      $('raceStatus').textContent = `${Math.floor(dist)}m pe takra gaye. koi baat nahi, phir try karo.`;
+      $('raceStart').textContent = 'phir chalao';
       return;
     }
     raf = requestAnimationFrame(step);
   }
   function start() {
     if (raf) return;
-    if (over || $('raceStart').textContent.includes('again')) reset();
+    if (over || $('raceStart').textContent.includes('phir se')) reset();
     countPlay(); last = performance.now();
-    $('raceStart').textContent = 'Driving…';
-    $('raceStatus').textContent = 'Golden hour. Full send.';
+    $('raceStart').textContent = 'gaadi chal rahi hai…';
+    $('raceStatus').textContent = 'shaam ho gayi hai. aaram se chalao, par tez.';
     raf = requestAnimationFrame(step);
   }
   function pause() {
     if (!raf) return;
     cancelAnimationFrame(raf); raf = null;
-    if ($('raceStart').textContent.includes('Driving')) $('raceStart').textContent = 'Resume drive';
+    if ($('raceStart').textContent.includes('chal rahi')) $('raceStart').textContent = 'wapas chalao';
   }
   $('raceStart').addEventListener('click', start);
   function setPointer(e) {
@@ -599,23 +599,23 @@ const arena = (() => {
     ctx.closePath();
   }
   function draw(now) {
-    ctx.fillStyle = '#1d1a16'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#26324d'; ctx.fillRect(0, 0, W, H);
     starField.forEach(s => {
       ctx.globalAlpha = 0.35 + 0.3 * Math.sin(now / 700 + s.tw);
-      ctx.fillStyle = '#f3ead8';
+      ctx.fillStyle = '#fdf6df';
       ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
     });
     ctx.globalAlpha = 1;
     // gold stars to gather
     stars.forEach(st => {
-      ctx.fillStyle = '#e0a51c'; ctx.strokeStyle = '#f3ead8'; ctx.lineWidth = 1.4;
+      ctx.fillStyle = '#d9a441'; ctx.strokeStyle = '#fdf6df'; ctx.lineWidth = 1.4;
       drawStar(st.x, st.y, 13 + Math.sin(now / 240 + st.ph) * 2, now / 900 + st.ph);
       ctx.fill(); ctx.stroke();
     });
     // red shards
     shards.forEach(sh => {
       ctx.save(); ctx.translate(sh.x, sh.y); ctx.rotate(sh.rot);
-      ctx.fillStyle = '#c93a22'; ctx.strokeStyle = '#f3ead8'; ctx.lineWidth = 1.6;
+      ctx.fillStyle = '#b3402e'; ctx.strokeStyle = '#fdf6df'; ctx.lineWidth = 1.6;
       ctx.beginPath();
       ctx.moveTo(sh.r * 1.5, 0); ctx.lineTo(-sh.r, sh.r * 0.8); ctx.lineTo(-sh.r * 0.4, 0); ctx.lineTo(-sh.r, -sh.r * 0.8);
       ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -628,15 +628,15 @@ const arena = (() => {
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
     });
     ctx.globalAlpha = 1;
-    // player orb with ink ring + trailing glow
+    // jugnu ke peeche halki si roshni
     if (!(invuln > 0 && Math.floor(now / 110) % 2)) {
       const g = ctx.createRadialGradient(player.x, player.y, 2, player.x, player.y, 42);
       g.addColorStop(0, 'rgba(224,165,28,.55)'); g.addColorStop(1, 'rgba(224,165,28,0)');
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(player.x, player.y, 42, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#14655a'; ctx.strokeStyle = '#f3ead8'; ctx.lineWidth = 2.6;
+      ctx.fillStyle = '#3f7d5a'; ctx.strokeStyle = '#fdf6df'; ctx.lineWidth = 2.6;
       ctx.beginPath(); ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#f3ead8';
+      ctx.fillStyle = '#fdf6df';
       ctx.beginPath(); ctx.arc(player.x - 4, player.y - 4, 3.4, 0, Math.PI * 2); ctx.fill();
     }
   }
@@ -661,7 +661,7 @@ const arena = (() => {
     player.y = Math.max(player.r, Math.min(H - player.r, player.y + player.vy * dt));
     if (Math.hypot(player.vx, player.vy) > 60)
       sparks.push({ x: player.x, y: player.y, vx: -player.vx * 0.12, vy: -player.vy * 0.12,
-        life: 0.4, color: '#e0a51c', r: 2.4 });
+        life: 0.4, color: '#d9a441', r: 2.4 });
     score += dt * 4;
     // spawns
     spawnIn -= dt; starIn -= dt;
@@ -692,8 +692,8 @@ const arena = (() => {
     // collisions
     stars = stars.filter(st => {
       if (L.circlesOverlap(player, st)) {
-        score += 50; burst(st.x, st.y, '#e0a51c', 22);
-        $('arenaStatus').textContent = 'Star gathered. +50.';
+        score += 50; burst(st.x, st.y, '#d9a441', 22);
+        $('arenaStatus').textContent = 'jugnu pakda. +50.';
         return false;
       }
       return true;
@@ -702,16 +702,16 @@ const arena = (() => {
       const hit = shards.find(sh => L.circlesOverlap(player, sh));
       if (hit) {
         lives--; invuln = 1.6;
-        burst(player.x, player.y, '#c93a22', 34);
+        burst(player.x, player.y, '#b3402e', 34);
         shards = shards.filter(s => s !== hit);
         $('arenaStatus').textContent = lives > 0
-          ? `Shard got you. ${lives} ${lives === 1 ? 'life' : 'lives'} left.` : 'The jar is empty.';
+          ? `laal wala lag gaya. ${lives} life bachi.` : 'life khatam.';
         if (lives <= 0) {
           over = true; sync(); draw(now); pause();
           const best = Math.max(Math.floor(score), store.get('arenaBest', 0));
           store.set('arenaBest', best); $('arenaBest').textContent = best;
-          $('arenaStatus').textContent = `Shattered at ${Math.floor(score)}. Shake it again?`;
-          $('arenaStart').textContent = 'Shake again';
+          $('arenaStatus').textContent = `score ${Math.floor(score)} pe khatam. phir pakdo ge?`;
+          $('arenaStart').textContent = 'phir pakdo';
           return;
         }
       }
@@ -725,16 +725,16 @@ const arena = (() => {
   }
   function start() {
     if (raf) return;
-    if (over || $('arenaStart').textContent.includes('again')) reset();
+    if (over || $('arenaStart').textContent.includes('phir se')) reset();
     countPlay(); last = performance.now();
-    $('arenaStart').textContent = 'Sparking…';
-    $('arenaStatus').textContent = 'Stars good. Shards bad. Go.';
+    $('arenaStart').textContent = 'pakad rahe ho…';
+    $('arenaStatus').textContent = 'peela achha, laal bura. jao.';
     raf = requestAnimationFrame(step);
   }
   function pause() {
     if (!raf) return;
     cancelAnimationFrame(raf); raf = null;
-    if ($('arenaStart').textContent.includes('Sparking')) $('arenaStart').textContent = 'Resume';
+    if ($('arenaStart').textContent.includes('pakad rahe')) $('arenaStart').textContent = 'wapas chalao';
   }
   $('arenaStart').addEventListener('click', start);
   function setPointer(e) {
@@ -756,7 +756,7 @@ const arena = (() => {
 const stackGame = (() => {
   const cv = $('stackCanvas'), ctx = cv.getContext('2d');
   const W = cv.width, H = cv.height, BH = 30;
-  const COLORS = ['#c93a22', '#d97b2b', '#e0a51c', '#14655a', '#274156', '#7a2a4d'];
+  const COLORS = ['#b3402e', '#c97b4a', '#d9a441', '#3f7d5a', '#4a5d7e', '#8a5a6b'];
   let raf = null, last = 0, blocks, moving, falling, camY, height, over = false, started = false;
   $('stackBest').textContent = store.get('stackBest', 0);
   function reset() {
@@ -776,28 +776,28 @@ const stackGame = (() => {
   function drawTicket(x, y, w, color, label) {
     ctx.fillStyle = color;
     ctx.beginPath(); ctx.roundRect(x, y, w, BH - 4, 5); ctx.fill();
-    ctx.strokeStyle = '#1d1a16'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.strokeStyle = 'rgba(243,234,216,.75)'; ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#26324d'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,253,242,.75)'; ctx.lineWidth = 1.6;
     ctx.setLineDash([5, 5]);
     ctx.beginPath(); ctx.moveTo(x + 14, y + 3); ctx.lineTo(x + 14, y + BH - 7); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x + w - 14, y + 3); ctx.lineTo(x + w - 14, y + BH - 7); ctx.stroke();
     ctx.setLineDash([]);
     if (label && w > 64) {
-      ctx.fillStyle = '#f3ead8';
+      ctx.fillStyle = '#fdf6df';
       ctx.font = '700 11px "Courier New", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(label, x + w / 2, y + BH / 2 + 3);
     }
   }
   function draw() {
-    ctx.fillStyle = '#fbf6ea'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fffdf2'; ctx.fillRect(0, 0, W, H);
     // ruled-paper lines + margin
-    ctx.strokeStyle = 'rgba(39,65,86,.16)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(74,93,126,.16)'; ctx.lineWidth = 1;
     for (let y = 34; y < H; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-    ctx.strokeStyle = 'rgba(201,58,34,.4)';
+    ctx.strokeStyle = 'rgba(179,64,46,.4)';
     ctx.beginPath(); ctx.moveTo(38, 0); ctx.lineTo(38, H); ctx.stroke();
     // ground hatch
-    ctx.strokeStyle = '#1d1a16'; ctx.lineWidth = 2.4;
+    ctx.strokeStyle = '#26324d'; ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.moveTo(0, H - 44 + camY); ctx.lineTo(W, H - 44 + camY); ctx.stroke();
     ctx.lineWidth = 1.4;
     for (let x = 6; x < W; x += 26) {
@@ -840,8 +840,8 @@ const stackGame = (() => {
       moving = null; over = true;
       const best = Math.max(height, store.get('stackBest', 0));
       store.set('stackBest', best); $('stackBest').textContent = best;
-      $('stackStatus').textContent = `Missed completely at ${height} high. Gravity sends its regards.`;
-      $('stackStart').textContent = 'Build again';
+      $('stackStatus').textContent = `${height} oonchai pe poora miss ho gaya. hota hai.`;
+      $('stackStart').textContent = 'phir banao';
       return;
     }
     // the trimmed-off piece falls away
@@ -858,17 +858,17 @@ const stackGame = (() => {
     height++;
     $('stackHeight').textContent = height;
     $('stackStatus').textContent = res.perfect
-      ? 'Perfect snap. The tower approves.'
-      : (res.width < 46 ? 'Getting skinny up there…' : 'Landed. Next ticket.');
-    if (res.perfect && height % 5 === 0) $('stackStatus').textContent = height + ' high and still centred. Show-off.';
+      ? 'bilkul beech me gira. ekdum sahi.'
+      : (res.width < 46 ? 'upar jaake patla ho raha hai…' : 'gir gaya sahi se. agla ticket.');
+    if (res.perfect && height % 5 === 0) $('stackStatus').textContent = height + ' ooncha, aur abhi bhi beech me. badhiya haath hai.';
     spawn();
   }
   function start() {
-    if (over || $('stackStart').textContent.includes('again')) reset();
+    if (over || $('stackStart').textContent.includes('phir se')) reset();
     if (!started) { started = true; countPlay(); }
     if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
-    $('stackStart').textContent = 'Drop it';
-    if (!over) $('stackStatus').textContent = 'Wait for it… now. Or now.';
+    $('stackStart').textContent = 'gira do';
+    if (!over) $('stackStatus').textContent = 'ruko… ab. ya ab.';
   }
   function pause() {
     if (!raf) return;
