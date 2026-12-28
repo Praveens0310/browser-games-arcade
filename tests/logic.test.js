@@ -78,4 +78,22 @@ test('snake food never spawns on the snake', () => {
   }
 });
 
-console.log(`\n${passed}/8 tests passed`);
+/* Stack / arena / racer */
+test('stack drop trims overhang, snaps perfect, misses clean', () => {
+  assert.deepStrictEqual(L.stackDrop({x:130,width:100},{x:100,width:100}),
+    {x:130,width:70,perfect:false});
+  assert.deepStrictEqual(L.stackDrop({x:103,width:100},{x:100,width:100}),
+    {x:100,width:100,perfect:true});
+  assert.strictEqual(L.stackDrop({x:260,width:100},{x:100,width:100}), null);
+});
+test('arena circles overlap only when truly touching', () => {
+  assert.strictEqual(L.circlesOverlap({x:0,y:0,r:10},{x:15,y:0,r:10}), true);
+  assert.strictEqual(L.circlesOverlap({x:0,y:0,r:10},{x:25,y:0,r:10}), false);
+});
+test('racer steering clamps to the road', () => {
+  assert.strictEqual(L.steer(0.95, 1, 1), 1);
+  assert.strictEqual(L.steer(-0.95, -1, 1), -1);
+  assert.ok(Math.abs(L.steer(0, 1, 0.1) - 0.19) < 1e-9);
+});
+
+console.log(`\n${passed}/11 tests passed`);

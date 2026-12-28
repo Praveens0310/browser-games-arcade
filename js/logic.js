@@ -164,9 +164,34 @@
     return free[Math.floor(rng() * free.length)] || null;
   }
 
+  /* ---------- Stack tower ---------- */
+  // Drop a sliding block onto the one below. Returns the surviving
+  // overlap {x, width}, whether it was a perfect snap, or null on a miss.
+  function stackDrop(moving, below, snap) {
+    snap = snap == null ? 6 : snap;
+    if (Math.abs(moving.x - below.x) <= snap && Math.abs(moving.width - below.width) <= snap)
+      return { x: below.x, width: below.width, perfect: true };
+    const x = Math.max(moving.x, below.x);
+    const right = Math.min(moving.x + moving.width, below.x + below.width);
+    if (right - x <= 0) return null;
+    return { x, width: right - x, perfect: false };
+  }
+
+  /* ---------- Arena / racer helpers ---------- */
+  function circlesOverlap(a, b) {
+    const dx = a.x - b.x, dy = a.y - b.y, r = a.r + b.r;
+    return dx * dx + dy * dy < r * r;
+  }
+  // Steer a normalised lane position (-1..1) toward input, clamped to road.
+  function steer(pos, input, dt, rate) {
+    const next = pos + input * (rate || 1.9) * dt;
+    return Math.max(-1, Math.min(1, next));
+  }
+
   return {
     slideMergeRow, move2048, hasMoves2048,
     neighbours, mulberry32, createMinesBoard, revealMines,
-    createMemoryDeck, stepSnake, randomFood, DIRS
+    createMemoryDeck, stepSnake, randomFood, DIRS,
+    stackDrop, circlesOverlap, steer
   };
 });

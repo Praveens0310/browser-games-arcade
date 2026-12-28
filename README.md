@@ -1,26 +1,31 @@
 # Neon Arcade — Browser Games
 
-Five trending browser games rebuilt as one polished, dependency-free arcade
-with **HTML, CSS and vanilla JavaScript**. No build step, no libraries —
+Eight browser games in one dependency-free arcade with **HTML, CSS and
+vanilla JavaScript** — styled like a screen-printed pocket arcade: cream
+paper, three inks, misregistered type, ticket stubs and rubber stamps,
+set in Georgia & Courier. No build step, no libraries —
 open `index.html` or serve the folder statically.
 
 ## Games
 
 | Game | Highlights |
 |---|---|
-| 🐍 **Neon Snake** | Canvas rendering, speed ramp, keyboard/WASD/swipe/on-screen D-pad, persistent best score |
+| **Snake** | Canvas rendering, speed ramp, keyboard/WASD/swipe/on-screen D-pad, persistent best score |
 | **2048** | Full slide-and-merge engine (no chain merges), score + best, swipe support, win/game-over detection |
-| 💣 **Minesweeper** | 9×9 / 10 mines, first-click-safe board generation, flood-fill reveal, flags + flag mode, timer |
-| ◆ **Memory Match** | Shuffled 8-pair deck, move/pair counters, timer, flip animations |
-| 🧱 **Neon Breakout** | `requestAnimationFrame` game loop, paddle angle control, brick collision, lives and levels |
+| **Minesweeper** | 9×9 / 10 mines, first-click-safe board generation, flood-fill reveal, flags + flag mode, timer |
+| **Memory** | Shuffled 8-pair deck, move/pair counters, timer, flip animations |
+| **Breakout** | `requestAnimationFrame` game loop, paddle angle control, brick collision, lives and levels |
+| **Sunset Highway** | Pseudo-3D racer: striped printed sun, scrolling lane dashes, traffic AI, near-miss bonuses |
+| **Ink & Sparks** | Particle arena: hunting red shards, gold-star pickups, dash, trails and bursts |
+| **Tower of Tickets** | Timing stacker: overhang trims and falls, perfect-snap detection, rising camera |
 
 ## Engineering notes
 
 - **Pure logic, tested separately** — `js/logic.js` holds the game rules
   (2048 merging, minesweeper generation + flood reveal, snake stepping,
-  memory deck) with zero DOM code, so the same file runs in the browser
+  memory deck, stack trimming, arena collision, racer steering) with zero DOM code, so the same file runs in the browser
   and under Node.
-- **8 unit tests** in `tests/logic.test.js` (seeded RNG for determinism):
+- **11 unit tests** in `tests/logic.test.js` (seeded RNG for determinism):
   `node tests/logic.test.js`
 - Responsive layout, touch controls, `localStorage` best scores / play count,
   keyboard focus states and ARIA labels on boards and controls.

@@ -3,89 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neon Arcade — Browser Games by Praveen Saxena</title>
-<meta name="description" content="Five polished, playable browser games built with HTML, CSS and vanilla JavaScript: Snake, 2048, Minesweeper, Memory Match and Breakout.">
+<title>Neon Arcade — five small games by Praveen Saxena</title>
+<meta name="description" content="Snake, 2048, Minesweeper, Memory and Breakout, hand-built in HTML, CSS and vanilla JavaScript. No coins, no downloads.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3ead8'/%3E%3Cpath d='M6 22h8V12h6V7h6' fill='none' stroke='%231d1a16' stroke-width='4'/%3E%3Ccircle cx='25' cy='24' r='3.5' fill='%23c93a22'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="hero">
-  <div>
-    <p class="eyebrow">HTML · CSS · Vanilla JavaScript · Canvas</p>
-    <h1>Neon Arcade</h1>
-    <p class="sub">Five trending browser games, rebuilt as one polished, responsive arcade. Keyboard, mouse and touch friendly — no installs, no sign-up.</p>
-  </div>
-  <div class="hero-stats" aria-label="Arcade statistics">
-    <div><strong>5</strong><span>games</span></div>
-    <div><strong id="totalPlays">0</strong><span>plays here</span></div>
-    <div><strong>0</strong><span>dependencies</span></div>
-  </div>
-</header>
+<div class="sheet">
 
-<nav class="tabs" role="tablist" aria-label="Choose a game">
-  <button class="tab active" data-game="snake" role="tab" aria-selected="true">🐍 Snake</button>
-  <button class="tab" data-game="g2048" role="tab" aria-selected="false">2048</button>
-  <button class="tab" data-game="mines" role="tab" aria-selected="false">💣 Minesweeper</button>
-  <button class="tab" data-game="memory" role="tab" aria-selected="false">◆ Memory</button>
-  <button class="tab" data-game="breakout" role="tab" aria-selected="false">🧱 Breakout</button>
-</nav>
+  <p class="topline"><span>Vol. 1 — browser edition</span><span class="topline-mid">printed on pixels, not paper</span><span>Gaya → wherever you are</span></p>
 
-<main>
-  <!-- SNAKE -->
-  <section class="panel active" id="panel-snake">
-    <div class="panel-head"><div><h2>Neon Snake</h2><p>Arrow keys / WASD / swipe. Eat, grow, don't bite yourself.</p></div>
-      <div class="scorebar"><span>Score <b id="snakeScore">0</b></span><span>Best <b id="snakeBest">0</b></span></div></div>
-    <canvas id="snakeCanvas" width="440" height="440" aria-label="Snake game board"></canvas>
-    <div class="controls">
-      <button class="btn primary" id="snakeStart">▶ Start</button>
-      <button class="btn" id="snakePause">Pause</button>
-      <span class="status" id="snakeStatus">Press Start or hit Space.</span>
+  <header class="hero">
+    <div class="masthead">
+      <p class="kicker">Praveen Saxena presents</p>
+      <h1><span class="word word-neon">Neon</span> <span class="word word-arcade">Arcade</span></h1>
+      <p class="sub">Eight small games I kept rebuilding until they felt right.
+      No coins, no downloads, no sign-up — pick one and play.</p>
+      <p class="scribble" aria-hidden="true">start with Snake, everyone does
+        <svg viewBox="0 0 60 26" width="52" height="23"><path d="M3 4 C 20 20, 38 22, 54 14 M47 9 L55 13 L46 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </p>
     </div>
-    <div class="dpad" aria-label="Snake touch controls">
-      <button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
-    </div>
-  </section>
 
-  <!-- 2048 -->
-  <section class="panel" id="panel-g2048">
-    <div class="panel-head"><div><h2>2048</h2><p>Arrow keys / WASD / swipe. Merge tiles to reach 2048.</p></div>
-      <div class="scorebar"><span>Score <b id="g2048Score">0</b></span><span>Best <b id="g2048Best">0</b></span></div></div>
-    <div id="g2048Board" class="board2048" aria-label="2048 board"></div>
-    <div class="controls"><button class="btn primary" id="g2048New">↻ New game</button>
-      <span class="status" id="g2048Status">Slide the tiles.</span></div>
-  </section>
+    <aside class="ticket" aria-label="Arcade statistics">
+      <p class="ticket-head">Admit one <span>★</span> keep this stub</p>
+      <div class="ticket-row"><strong>8</strong><span>games on the shelf</span></div>
+      <div class="ticket-row"><strong id="totalPlays">0</strong><span>plays on this browser</span></div>
+      <div class="ticket-row"><strong>0</strong><span>libraries were harmed</span></div>
+      <p class="ticket-foot">HTML · CSS · vanilla JS · Canvas</p>
+      <p class="stamp" aria-hidden="true">playable<br>today</p>
+    </aside>
+  </header>
 
-  <!-- MINESWEEPER -->
-  <section class="panel" id="panel-mines">
-    <div class="panel-head"><div><h2>Minesweeper</h2><p>Click to reveal · right-click or Flag mode to flag. First click is always safe.</p></div>
-      <div class="scorebar"><span>💣 <b id="minesLeft">10</b></span><span>⏱ <b id="minesTime">0</b>s</span></div></div>
-    <div id="minesBoard" class="mines-board" aria-label="Minesweeper board"></div>
-    <div class="controls"><button class="btn primary" id="minesNew">↻ New game</button>
-      <button class="btn" id="minesFlag" aria-pressed="false">🚩 Flag mode: off</button>
-      <span class="status" id="minesStatus">Find all 10 mines.</span></div>
-  </section>
+  <nav class="tabs" role="tablist" aria-label="Choose a game">
+    <button class="tab active" data-game="snake" role="tab" aria-selected="true"><i>01</i>Snake</button>
+    <button class="tab" data-game="g2048" role="tab" aria-selected="false"><i>02</i>2048</button>
+    <button class="tab" data-game="mines" role="tab" aria-selected="false"><i>03</i>Minesweeper</button>
+    <button class="tab" data-game="memory" role="tab" aria-selected="false"><i>04</i>Memory</button>
+    <button class="tab" data-game="breakout" role="tab" aria-selected="false"><i>05</i>Breakout</button>
+    <button class="tab" data-game="racer" role="tab" aria-selected="false"><i>06</i>Sunset Highway</button>
+    <button class="tab" data-game="arena" role="tab" aria-selected="false"><i>07</i>Ink &amp; Sparks</button>
+    <button class="tab" data-game="stack" role="tab" aria-selected="false"><i>08</i>Tower of Tickets</button>
+  </nav>
 
-  <!-- MEMORY -->
-  <section class="panel" id="panel-memory">
-    <div class="panel-head"><div><h2>Memory Match</h2><p>Flip two cards. Match all 8 pairs in as few moves as you can.</p></div>
-      <div class="scorebar"><span>Moves <b id="memMoves">0</b></span><span>Pairs <b id="memPairs">0</b>/8</span><span>⏱ <b id="memTime">0</b>s</span></div></div>
-    <div id="memBoard" class="mem-board" aria-label="Memory match board"></div>
-    <div class="controls"><button class="btn primary" id="memNew">↻ Shuffle &amp; restart</button>
-      <span class="status" id="memStatus">Pick a card.</span></div>
-  </section>
+  <main>
+    <!-- SNAKE -->
+    <section class="panel active" id="panel-snake">
+      <div class="panel-head">
+        <div>
+          <p class="no">No. 01 — the one everyone thinks is easy</p>
+          <h2>Snake</h2>
+          <p class="how">Arrow keys, WASD or a swipe. Eat the red dot, grow longer,
+          and whatever you do, don't bite your own tail.</p>
+        </div>
+        <div class="scorebar">
+          <span>Score <b id="snakeScore">0</b></span>
+          <span>Best <b id="snakeBest">0</b></span>
+        </div>
+      </div>
+      <div class="board-wrap"><canvas id="snakeCanvas" width="440" height="440" aria-label="Snake game board"></canvas></div>
+      <div class="controls">
+        <button class="btn primary" id="snakeStart">Start the snake</button>
+        <button class="btn" id="snakePause">Pause</button>
+        <span class="status" id="snakeStatus">Press Start, or tap the spacebar.</span>
+      </div>
+      <div class="dpad" aria-label="Snake touch controls">
+        <button data-dir="up" aria-label="Up">▲</button><button data-dir="left" aria-label="Left">◀</button><button data-dir="down" aria-label="Down">▼</button><button data-dir="right" aria-label="Right">▶</button>
+      </div>
+    </section>
 
-  <!-- BREAKOUT -->
-  <section class="panel" id="panel-breakout">
-    <div class="panel-head"><div><h2>Neon Breakout</h2><p>Mouse / touch / ← → keys. Clear the wall, don't drop the ball.</p></div>
-      <div class="scorebar"><span>Score <b id="brScore">0</b></span><span>Lives <b id="brLives">3</b></span><span>Level <b id="brLevel">1</b></span></div></div>
-    <canvas id="brCanvas" width="520" height="420" aria-label="Breakout game board"></canvas>
-    <div class="controls"><button class="btn primary" id="brStart">▶ Launch</button>
-      <span class="status" id="brStatus">Move the paddle, then launch.</span></div>
-  </section>
-</main>
+    <!-- 2048 -->
+    <section class="panel" id="panel-g2048">
+      <div class="panel-head">
+        <div>
+          <p class="no">No. 02 — arithmetic, but make it addictive</p>
+          <h2>2048</h2>
+          <p class="how">Slide everything with arrows, WASD or a swipe.
+          Equal numbers merge. Corner strategy is a personality trait.</p>
+        </div>
+        <div class="scorebar">
+          <span>Score <b id="g2048Score">0</b></span>
+          <span>Best <b id="g2048Best">0</b></span>
+        </div>
+      </div>
+      <div id="g2048Board" class="board2048" aria-label="2048 board"></div>
+      <div class="controls">
+        <button class="btn primary" id="g2048New">Deal a fresh board</button>
+        <span class="status" id="g2048Status">Slide the tiles. Trust the corner.</span>
+      </div>
+    </section>
 
-<footer>
-  <p>Built by <b>Praveen Saxena</b> as a hands-on front-end project — game loops, state machines, collision detection, flood-fill, tile merging and responsive touch controls in dependency-free JavaScript.</p>
-</footer>
+    <!-- MINESWEEPER -->
+    <section class="panel" id="panel-mines">
+      <div class="panel-head">
+        <div>
+          <p class="no">No. 03 — ten bad decisions, buried</p>
+          <h2>Minesweeper</h2>
+          <p class="how">Click to dig, right-click (or flag mode) to mark a mine.
+          Your first click is always safe — after that, you're on your own.</p>
+        </div>
+        <div class="scorebar">
+          <span>Mines left <b id="minesLeft">10</b></span>
+          <span>Clock <b id="minesTime">0</b>s</span>
+        </div>
+      </div>
+      <div id="minesBoard" class="mines-board" aria-label="Minesweeper board"></div>
+      <div class="controls">
+        <button class="btn primary" id="minesNew">Bury them again</button>
+        <button class="btn" id="minesFlag" aria-pressed="false">Flag mode: off</button>
+        <span class="status" id="minesStatus">Ten mines. Zero mercy.</span>
+      </div>
+    </section>
+
+    <!-- MEMORY -->
+    <section class="panel" id="panel-memory">
+      <div class="panel-head">
+        <div>
+          <p class="no">No. 04 — sixteen cards, eight pairs, one goldfish brain</p>
+          <h2>Memory</h2>
+          <p class="how">Flip two cards at a time and match all eight pairs.
+          Fewer moves, more bragging rights.</p>
+        </div>
+        <div class="scorebar">
+          <span>Moves <b id="memMoves">0</b></span>
+          <span>Pairs <b id="memPairs">0</b>/8</span>
+          <span>Clock <b id="memTime">0</b>s</span>
+        </div>
+      </div>
+      <div id="memBoard" class="mem-board" aria-label="Memory match board"></div>
+      <div class="controls">
+        <button class="btn primary" id="memNew">Shuffle the deck</button>
+        <span class="status" id="memStatus">Pick a card. Any card.</span>
+      </div>
+    </section>
+
+    <!-- BREAKOUT -->
+    <section class="panel" id="panel-breakout">
+      <div class="panel-head">
+        <div>
+          <p class="no">No. 05 — demolition, one brick at a time</p>
+          <h2>Breakout</h2>
+          <p class="how">Mouse, touch or the ← → keys move the paddle.
+          Clear the whole wall and try not to drop the ball.</p>
+        </div>
+        <div class="scorebar">
+          <span>Score <b id="brScore">0</b></span>
+          <span>Lives <b id="brLives">3</b></span>
+          <span>Level <b id="brLevel">1</b></span>
+        </div>
+      </div>
+      <div class="board-wrap"><canvas id="brCanvas" width="520" height="420" aria-label="Breakout game board"></canvas></div>
+      <div class="controls">
+        <button class="btn primary" id="brStart">Launch the ball</button>
+        <span class="status" id="brStatus">Line up the paddle, then launch.</span>
+      </div>
+    </section>
+
+    <!-- RACER -->
+    <section class="panel" id="panel-racer">
+      <div class="panel-head">
+        <div>
+          <p class="no">No. 06 — golden hour, no brakes worth mentioning</p>
+          <h2>Sunset Highway</h2>
+          <p class="how">Steer with ← → or A/D, or drag. Thread past the traffic —
+          near misses pay bonus. One kiss of a bumper ends the drive.</p>
+        </div>
+        <div class="scorebar">
+          <span>Distance <b id="raceDist">0</b>m</span>
+          <span>Best <b id="raceBest">0</b>m</span>
+        </div>
+      </div>
+      <div class="board-wrap"><canvas id="raceCanvas" width="560" height="430" aria-label="Sunset Highway racing game"></canvas></div>
+      <div class="controls">
+        <button class="btn primary" id="raceStart">Start the engine</button>
+        <span class="status" id="raceStatus">Sun's setting. Road's empty. For now.</span>
+      </div>
+    </section>
+
+    <!-- ARENA -->
+    <section class="panel" id="panel-arena">
+      <div class="panel-head">
+        <div>
+          <p class="no">No. 07 — a jar of sparks, shaken</p>
+          <h2>Ink &amp; Sparks</h2>
+          <p class="how">Move with mouse, touch or WASD. Gather the gold stars,
+          dodge the red shards — they learn where you live. Space dashes.</p>
+        </div>
+        <div class="scorebar">
+          <span>Score <b id="arenaScore">0</b></span>
+          <span>Lives <b id="arenaLives">3</b></span>
+          <span>Best <b id="arenaBest">0</b></span>
+        </div>
+      </div>
+      <div class="board-wrap"><canvas id="arenaCanvas" width="560" height="430" aria-label="Ink and Sparks particle arena game"></canvas></div>
+      <div class="controls">
+        <button class="btn primary" id="arenaStart">Shake the jar</button>
+        <span class="status" id="arenaStatus">Stars good. Shards bad. Simple.</span>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="panel" id="panel-stack">
+      <div class="panel-head">
+        <div>
+          <p class="no">No. 08 — architecture by reflex</p>
+          <h2>Tower of Tickets</h2>
+          <p class="how">Click, tap or hit space to drop each sliding ticket.
+          Whatever hangs over the edge falls off. Dead-centre drops snap perfect.</p>
+        </div>
+        <div class="scorebar">
+          <span>Height <b id="stackHeight">0</b></span>
+          <span>Best <b id="stackBest">0</b></span>
+        </div>
+      </div>
+      <div class="board-wrap"><canvas id="stackCanvas" width="440" height="520" aria-label="Tower of Tickets stacking game"></canvas></div>
+      <div class="controls">
+        <button class="btn primary" id="stackStart">Lay the first ticket</button>
+        <span class="status" id="stackStatus">Steady hands build tall towers.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="colophon">Set in Georgia &amp; Courier, printed in three inks.
+    Game logic lives in one DOM-free file and is unit-tested in Node (11/11) —
+    flood-fill, tile merging, collision and all.</p>
+    <p class="signoff">— Praveen Saxena, who lost to his own Snake more times than he'll admit.</p>
+  </footer>
+</div>
 
 <script src="js/logic.js"></script>
 <script src="js/app.js"></script>
